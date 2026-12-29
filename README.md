@@ -48,5 +48,5 @@ python weather.py
 Outputs `weather.csv` and `summary.json` in the project folder.
 
 # Results
-Weather.csv will contain all the information that the pandas table held 
-Summary.json will have the critical information analyzed
+- Weather.csv will contain all the information that the pandas table held
+- Summary.json will have the critical information analyzed
