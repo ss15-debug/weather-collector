@@ -33,8 +33,7 @@ I will use hourly *temperature_2m* and *past_days=30*
 1. What is the avg temperature by City?
 2. Which city had the hottest and coldest hour? When?
 3. How many hours was each city below 0 °C?
-4. Add a temp_f column computed from temp_c
-5. Using a NumPy array of one city's temperatures, find the mean, standard deviation and range
+4. Using a NumPy array of one city's temperatures, find the mean, standard deviation and range
 ## Step 4 - Store
 - save the combined table into a csv file [Call it weather.csv]
 - save the answers to our questions into a json [Call it summary.json]
