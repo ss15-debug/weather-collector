@@ -38,16 +38,40 @@ def fetch_weather(city, lat, long):
 def build_table(responses, city): 
     """
     This method takes the city name and API json response and returns a DataFrame with 
-    city, time, and temp_c
+    city, time (the city's own local clock), time_utc, temp_c and timezone
     """   
     list_temp_c = responses["hourly"]["temperature_2m"]
     list_time = responses["hourly"]["time"]
+    tz_name = responses["timezone"] # e.g. "America/New_York", because we asked for timezone=auto
+
     df = pd.DataFrame({
         "city": city,
-        "time": list_time,
+        "time": pd.to_datetime(list_time), # local wall clock, no timezone attached to it
         "temp_c": list_temp_c
     })
+    # Each city comes back on its own local clock, so "15:00" does NOT mean the same
+    # moment in New York and San Francisco. Attach the real timezone and also keep a
+    # UTC column so rows from different cities can be compared to each other.
+    # ambiguous/nonexistent handle the hour that repeats or is skipped on a DST switch
+    df["time_utc"] = (df["time"]
+                      .dt.tz_localize(tz_name, ambiguous=True, nonexistent="shift_forward")
+                      .dt.tz_convert("UTC"))
+    df["timezone"] = tz_name
     return df
+
+def describe_row(row):
+    """
+    Describes one row of the table. The time is given twice: the city's own local
+    time (with the timezone it belongs to) and the same moment in UTC, so that a
+    New York row and a San Francisco row can actually be compared.
+    """
+    return {
+        "city": row["city"],
+        "temp_c": float(row["temp_c"]),
+        "local_time": str(row["time"]),
+        "timezone": row["timezone"],
+        "time_utc": str(row["time_utc"])
+    }
 
 def analyze(df):  
     """
@@ -55,36 +79,32 @@ def analyze(df):
     """      
     summary = {}
 
+    cities = list(df["city"].unique()) # only the cities we actually fetched
+
+    summary["timezones"] = df.groupby("city")["timezone"].first().to_dict()
+
     summary["avg_by_city"] = df.groupby("city")["temp_c"].mean().to_dict()
 
     hot_row = df.loc[df["temp_c"].idxmax()] # get the hottest row
-    summary["hottest"] = {
-        "city": hot_row["city"],
-        "temp_c": hot_row["temp_c"],
-        "time": str(hot_row["time"])
-    }
+    summary["hottest"] = describe_row(hot_row)
 
     cold_row = df.loc[df["temp_c"].idxmin()] # get the coldest row
-    summary["coldest"] = {
-        "city": cold_row["city"],
-        "temp_c": cold_row["temp_c"],
-        "time": str(cold_row["time"])
-    }
+    summary["coldest"] = describe_row(cold_row)
 
     freezing_by_city = df[df["temp_c"] < 0].groupby("city").size()
-    freezing_by_city = freezing_by_city.reindex(df["city"].unique(), fill_value=0) # makes any missing cities 0
+    freezing_by_city = freezing_by_city.reindex(cities, fill_value=0) # makes any missing cities 0
 
     summary["freezing_by_city"] = freezing_by_city.to_dict()
 
-    for key in CITIES.keys():
+    for key in cities:
         temps = df[df["city"] == key]["temp_c"].to_numpy()
         m = np.mean(temps)
         sd = np.std(temps)
         r = temps.max() - temps.min()
         summary[key+" statistics"] = {
-            "mean": m,
-            "standard deviation": sd, 
-            "range": r
+            "mean": float(m),
+            "standard deviation": float(sd), 
+            "range": float(r)
         }
 
     return summary
@@ -104,9 +124,9 @@ def main():
         city_tables.append(build_table(responses=data, city=name))
     if len(city_tables) == 0: return
     df = pd.concat(city_tables, ignore_index=True) #merge the data frame for cities
-    df["time"] = pd.to_datetime(df["time"]) #change time from a string to datetime
+    # time was already turned into real datetimes inside build_table
     print(df.head())
-    # print(df.shape) Should be (2160, 3)
+    # print(df.shape) Should be (2160, 5)
     summary = analyze(df=df)
     #print(summary)
     save(df=df, summary=summary)
