@@ -28,8 +28,6 @@ I will use hourly *temperature_2m* and *past_days=30*
 - Build the dataframe of each city with columns: city, time, temp_c
 - merge the cities into one DataFrame
 - convert time to real datetimes
-- the API is called with `timezone=auto`, so each city answers on its own local clock.
-  Keep the city's timezone and a `time_utc` column so the cities can be compared
 ## Step 3 - Inspect and Engineer
 *Look at the data and try finding results on your own*
 1. What is the avg temperature by City?
@@ -50,10 +48,5 @@ python weather.py
 Outputs `weather.csv` and `summary.json` in the project folder.
 
 # Results
-- Weather.csv will contain all the information that the pandas table held:
-  `city, time, temp_c, time_utc, timezone` (`time` is that city's local clock)
+- Weather.csv will contain all the information that the pandas table held
 - Summary.json will have the critical information analyzed
-  - `timezones` - the timezone each city's local times are in
-  - `avg_by_city`, `freezing_by_city` and the per-city statistics
-  - `hottest` / `coldest` - these give `local_time` **and** `time_utc`, because
-    the same local hour is a different moment in New York and San Francisco

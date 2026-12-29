@@ -1,9 +1,4 @@
 {
-  "timezones": {
-    "New Brunswick": "America/New_York",
-    "New York": "America/New_York",
-    "San Francisco": "America/Los_Angeles"
-  },
   "avg_by_city": {
     "New Brunswick": 7.251388888888889,
     "New York": 7.672777777777777,
@@ -12,16 +7,12 @@
   "hottest": {
     "city": "New York",
     "temp_c": 19.7,
-    "local_time": "2026-12-05 15:00:00",
-    "timezone": "America/New_York",
-    "time_utc": "2026-12-05 20:00:00+00:00"
+    "time": "2026-12-05 15:00:00"
   },
   "coldest": {
     "city": "New Brunswick",
     "temp_c": -3.7,
-    "local_time": "2026-12-20 07:00:00",
-    "timezone": "America/New_York",
-    "time_utc": "2026-12-20 12:00:00+00:00"
+    "time": "2026-12-20 07:00:00"
   },
   "freezing_by_city": {
     "New Brunswick": 51,
