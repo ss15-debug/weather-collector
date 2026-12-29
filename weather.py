@@ -19,7 +19,8 @@ def fetch_weather(city, lat, long):
         "longitude": long,
         "hourly": "temperature_2m",
         "past_days": 30, # we are looking at the last 30 days
-        "forecast_days": 0
+        "forecast_days": 0,
+        "timezone": "auto"
     }
     try: 
         r = requests.get(URL, params=param, timeout=10) # the timeout tells it to stop waiting if server is slow
@@ -101,6 +102,7 @@ def main():
         data = fetch_weather(name, lat=location[0], long=location[1])
         if(data is None): continue #If the request was unsuccessful 
         city_tables.append(build_table(responses=data, city=name))
+    if len(city_tables) == 0: return
     df = pd.concat(city_tables, ignore_index=True) #merge the data frame for cities
     df["time"] = pd.to_datetime(df["time"]) #change time from a string to datetime
     print(df.head())
