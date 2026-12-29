@@ -1,0 +1,37 @@
+{
+  "avg_by_city": {
+    "New Brunswick": 7.258333333333334,
+    "New York": 7.6883333333333335,
+    "San Francisco": 10.190972222222221
+  },
+  "hottest": {
+    "city": "New York",
+    "temp_c": 19.7,
+    "time": "2026-12-05 20:00:00"
+  },
+  "coldest": {
+    "city": "New Brunswick",
+    "temp_c": -3.7,
+    "time": "2026-12-20 12:00:00"
+  },
+  "freezing_by_city": {
+    "New Brunswick": 51,
+    "New York": 14,
+    "San Francisco": 0
+  },
+  "New Brunswick statistics": {
+    "mean": 7.258333333333334,
+    "standard deviation": 5.425601605147376,
+    "range": 22.8
+  },
+  "New York statistics": {
+    "mean": 7.6883333333333335,
+    "standard deviation": 4.854929053149089,
+    "range": 21.2
+  },
+  "San Francisco statistics": {
+    "mean": 10.190972222222221,
+    "standard deviation": 2.898110332480183,
+    "range": 14.0
+  }
+}
