@@ -8,8 +8,7 @@ My first project: fetch real weather data, analyze it with pandas, and save the 
 - **save** the results
 
 ## API: [click here](https://open-meteo.com/)
-It is free and needs no API key
-I will use hourly *temperature_2m* and *past_days=30*
+It is free and needs no API key\I will use hourly *temperature_2m* and *past_days=30*
 
 ## Cities
 | City | Latitude | Longitude |
