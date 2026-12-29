@@ -50,3 +50,10 @@ Outputs `weather.csv` and `summary.json` in the project folder.
 # Results
 - Weather.csv will contain all the information that the pandas table held
 - Summary.json will have the critical information analyzed
+
+# My Results (last 30 days)
+- **Warmest on average:** San Francisco (10.2 °C), then New York (7.7 °C) and New Brunswick (7.3 °C)
+- **Hottest hour:** New York, 19.7 °C on Dec 5 at 3 pm
+- **Coldest hour:** New Brunswick, −3.7 °C on Dec 20 at 7 am
+- **Hours below freezing:** New Brunswick 51, New York 14, San Francisco 0
+- **Steadiest:** San Francisco (std. dev. 2.9 °C, 14 °C range); **biggest swing:** New Brunswick (22.8 °C range)
